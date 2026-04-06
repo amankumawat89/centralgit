@@ -1,12 +1,13 @@
-      - name: Setup Nginx on VM
-        uses: appleboy/ssh-action@v0.1.7
-        with:
-          host: ${{ secrets.AZURE_VM_IP }}
-          username: ${{ secrets.AZURE_VM_USERNAME }}
-          key: ${{ secrets.AZURE_VM_KEY }}
-          script: |
-            sudo apt-get update -y
-            sudo apt-get install -y nginx
-            sudo systemctl start nginx
-            sudo systemctl enable nginx
-            echo "Nginx is running on amanvm1"
+- name: Setup Nginx on VM
+  uses: appleboy/ssh-action@v0.1.7
+  with:
+    host: ${{ secrets.AZURE_VM_IP }}
+    username: ${{ secrets.AZURE_VM_USERNAME }}
+    key: ${{ secrets.AZURE_VM_KEY }}
+    script: |
+      sudo apt-get update -y
+      sudo apt-get install -y nginx
+      sudo systemctl start nginx
+      sudo systemctl enable nginx
+      sudo systemctl status nginx --no-pager
+      echo "Nginx is running on amanvm1"
