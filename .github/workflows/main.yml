@@ -5,7 +5,7 @@
           username: ${{ secrets.AZURE_VM_USERNAME }}
           key: ${{ secrets.AZURE_VM_KEY }}
           script: |
-            sudo apt-get update
+            sudo apt-get update -y
             sudo apt-get install -y nginx
             sudo systemctl start nginx
             sudo systemctl enable nginx
