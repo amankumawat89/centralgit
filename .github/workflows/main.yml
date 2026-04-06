@@ -1,30 +1,12 @@
-name: Deploy to Azure VM
-on:
-  push:
-    branches: [ master ]
-
-jobs:
-  deploy:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@v3
-
-      - name: Copy files to Azure VM
-        uses: appleboy/scp-action@v0.1.7
-        with:
-          host: ${{ secrets.AZURE_VM_IP }}
-          username: ${{ secrets.AZURE_VM_USERNAME }}
-          key: ${{ secrets.AZURE_VM_KEY }}
-          source: "."
-          target: "/home/${{ secrets.AZURE_VM_USERNAME }}/centralgit"
-
-      - name: Run deployment script on VM
+      - name: Setup Nginx on VM
         uses: appleboy/ssh-action@v0.1.7
         with:
           host: ${{ secrets.AZURE_VM_IP }}
           username: ${{ secrets.AZURE_VM_USERNAME }}
           key: ${{ secrets.AZURE_VM_KEY }}
           script: |
-            cd ~/centralgit
-            echo "Deployment successful on amanvm1"
+            sudo apt-get update
+            sudo apt-get install -y nginx
+            sudo systemctl start nginx
+            sudo systemctl enable nginx
+            echo "Nginx is running on amanvm1"
